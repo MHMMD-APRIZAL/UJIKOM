@@ -1,0 +1,691 @@
+:root {
+    /* Palet warna utama diselaraskan dengan logo SIMASET (Sapphire Navy, Ocean Cyan, & Metallic Silver) */
+    --bg-page: #f2f6fb;
+    --bg-surface: #ffffff;
+    --border-card: #dde7f2;
+    --border-subtle: #e9f0f8;
+    --border-input: #c8d7e8;
+    --text-primary: #0f243d;
+    --text-body: #2f455e;
+    --text-muted: #5d738c;
+    --blue-primary: #17569b;
+    --blue-hover: #12437a;
+    --blue-soft-bg: #eaf3fc;
+    --blue-soft-border: #cbe0f5;
+    --cyan-primary: #0284c7;
+    --cyan-hover: #0369a1;
+    --cyan-soft-bg: #e8f6fe;
+    --green-primary: #0f766e;
+    --green-hover: #115e59;
+    --green-soft-bg: #e6f6f4;
+    --amber-soft-bg: #fff8eb;
+    --amber-text: #b45309;
+    --red-soft-bg: #fef2f2;
+    --red-text: #dc2626;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-page);
+    background-image:
+        radial-gradient(ellipse 80% 45% at 15% -10%, rgba(23, 86, 155, 0.11), transparent 60%),
+        radial-gradient(ellipse 70% 42% at 86% -5%, rgba(14, 165, 233, 0.09), transparent 58%);
+    background-attachment: fixed;
+    color: var(--text-primary);
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+}
+
+.simaset-container {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ================= FLOATING GLASS PILL NAVBAR ================= */
+.simaset-navbar-wrap {
+    position: sticky;
+    top: 16px;
+    z-index: 1020;
+    width: 100%;
+    max-width: 1120px;
+    margin: 16px auto 0;
+    padding: 0 20px;
+    pointer-events: none;
+}
+
+.simaset-navbar {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 8px 10px 8px 12px;
+    border-radius: 9999px;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.84) 0%,
+        rgba(240, 247, 255, 0.68) 100%
+    );
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.92);
+    box-shadow:
+        0 12px 32px -8px rgba(15, 36, 61, 0.12),
+        0 4px 12px -2px rgba(23, 86, 155, 0.07),
+        0 0 0 1px rgba(144, 168, 196, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    transition: background 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.simaset-navbar.is-scrolled {
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.78) 0%,
+        rgba(235, 245, 255, 0.62) 100%
+    );
+    box-shadow:
+        0 18px 42px -10px rgba(15, 36, 61, 0.17),
+        0 6px 16px -4px rgba(23, 86, 155, 0.09),
+        0 0 0 1px rgba(144, 168, 196, 0.30),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.simaset-brand {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    padding: 0 8px 0 6px;
+}
+
+.brand-logo {
+    height: 40px;
+    width: auto;
+    display: block;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 6px rgba(15, 23, 42, 0.08));
+}
+
+.simaset-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.simaset-nav-link {
+    height: 40px;
+    padding: 0 18px;
+    border-radius: 9999px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--text-body);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.simaset-nav-link:hover {
+    background-color: rgba(23, 86, 155, 0.065);
+    color: var(--text-primary);
+}
+
+.simaset-nav-link.is-active {
+    background-color: rgba(23, 86, 155, 0.11);
+    color: var(--blue-primary);
+    font-weight: 600;
+    box-shadow:
+        inset 0 0 0 1px rgba(23, 86, 155, 0.16),
+        0 1px 2px rgba(23, 86, 155, 0.08);
+}
+
+.simaset-nav-cta {
+    height: 40px;
+    padding: 0 20px;
+    margin-left: 6px;
+    border-radius: 9999px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #ffffff;
+    background: linear-gradient(135deg, #1b467a 0%, #102a49 100%);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(16, 42, 73, 0.22);
+    transition: background 0.18s ease, transform 0.12s ease, box-shadow 0.18s ease;
+}
+
+.simaset-nav-cta:hover {
+    background: linear-gradient(135deg, #215491 0%, #14365e 100%);
+    color: #ffffff;
+    box-shadow: 0 6px 16px rgba(16, 42, 73, 0.28);
+}
+
+.simaset-nav-cta:active {
+    transform: translateY(1px);
+}
+
+/* ================= MAIN WRAPPER ================= */
+.simaset-main {
+    padding: 24px 0 56px;
+}
+
+/* ================= KPI STAT CARDS ================= */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 24px;
+    scroll-margin-top: 96px;
+}
+
+.stat-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-card);
+    border-radius: 14px;
+    padding: 20px 22px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+}
+
+.stat-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+.stat-value {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1.2;
+    margin-bottom: 6px;
+    letter-spacing: -0.02em;
+    word-break: break-word;
+}
+
+.stat-value.is-blue {
+    color: var(--blue-primary);
+}
+
+.stat-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* ================= SECTION CARDS ================= */
+.section-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-card);
+    border-radius: 16px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    margin-bottom: 24px;
+    overflow: hidden;
+    scroll-margin-top: 96px;
+}
+
+.section-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.section-heading {
+    display: flex;
+    flex-direction: column;
+}
+
+.section-title-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.section-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0;
+    letter-spacing: -0.01em;
+}
+
+.count-pill {
+    display: inline-flex;
+    align-items: center;
+    background-color: var(--blue-soft-bg);
+    color: var(--blue-primary);
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+    line-height: 1.3;
+}
+
+.section-subtitle {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin: 3px 0 0;
+}
+
+.section-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* ================= SEARCH & BUTTONS ================= */
+.search-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+}
+
+.search-input {
+    width: 205px;
+    height: 38px;
+    padding: 0 13px;
+    font-size: 13px;
+    color: var(--text-primary);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-input);
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.search-input::placeholder {
+    color: #94a3b8;
+}
+
+.search-input:focus {
+    border-color: var(--cyan-primary);
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+}
+
+.btn-cari {
+    height: 38px;
+    padding: 0 16px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-body);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-input);
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-cari:hover {
+    background-color: #f3f8fd;
+    border-color: #b4cae2;
+    color: var(--text-primary);
+}
+
+.btn-simaset {
+    height: 38px;
+    padding: 0 16px;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+    transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
+}
+
+.btn-simaset:active {
+    transform: translateY(1px);
+}
+
+/* Tombol utama Pengguna: Sapphire Navy dari logo SIMASET */
+.btn-simaset-blue {
+    background: linear-gradient(135deg, #1d63ad 0%, #154a87 100%);
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(23, 86, 155, 0.24);
+}
+
+.btn-simaset-blue:hover {
+    background: linear-gradient(135deg, #175494 0%, #103b6e 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(23, 86, 155, 0.30);
+}
+
+/* Tombol utama Produk: Ocean Cyan dari aksen cahaya logo SIMASET */
+.btn-simaset-green {
+    background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(2, 132, 199, 0.24);
+}
+
+.btn-simaset-green:hover {
+    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(2, 132, 199, 0.30);
+}
+
+/* ================= EMPTY STATE ================= */
+.empty-state {
+    padding: 56px 24px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.empty-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background-color: var(--blue-soft-bg);
+    border: 1px solid var(--blue-soft-border);
+    color: var(--blue-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+}
+
+.empty-title {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0 0 6px;
+}
+
+.empty-title + .btn-simaset {
+    margin-top: 12px;
+}
+
+.empty-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin: 0 0 20px;
+    max-width: 420px;
+}
+
+/* ================= DATA TABLE ================= */
+.simaset-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+}
+
+.simaset-table thead th {
+    background-color: #f4f8fc;
+    color: var(--text-muted);
+    font-size: 11.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 13px 20px;
+    border-bottom: 1px solid var(--border-subtle);
+    white-space: nowrap;
+}
+
+.simaset-table thead th:first-child,
+.simaset-table tbody td:first-child {
+    padding-left: 24px;
+}
+
+.simaset-table thead th:last-child,
+.simaset-table tbody td:last-child {
+    padding-right: 24px;
+}
+
+.simaset-table tbody td {
+    padding: 14px 20px;
+    font-size: 13.5px;
+    color: var(--text-body);
+    border-bottom: 1px solid var(--border-subtle);
+    vertical-align: middle;
+}
+
+.simaset-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.simaset-table tbody tr:hover {
+    background-color: #f5f9fe;
+}
+
+.cell-id {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.cell-strong {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.cell-price {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+}
+
+.stok-badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-variant-numeric: tabular-nums;
+}
+
+.stok-aman {
+    background-color: var(--green-soft-bg);
+    color: var(--green-primary);
+}
+
+.stok-menipis {
+    background-color: var(--amber-soft-bg);
+    color: var(--amber-text);
+}
+
+.stok-habis {
+    background-color: var(--red-soft-bg);
+    color: var(--red-text);
+}
+
+.action-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-table-action {
+    height: 30px;
+    padding: 0 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    border-radius: 7px;
+    border: 1px solid transparent;
+    text-decoration: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+}
+
+.btn-table-edit {
+    background-color: var(--blue-soft-bg);
+    color: var(--blue-primary);
+    border-color: var(--blue-soft-border);
+}
+
+.btn-table-edit:hover {
+    background-color: #d9eafb;
+    color: var(--blue-hover);
+}
+
+.btn-table-delete {
+    background-color: var(--red-soft-bg);
+    color: var(--red-text);
+    border-color: #fee2e2;
+}
+
+.btn-table-delete:hover {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+/* ================= MODAL & FORM ================= */
+.simaset-modal .modal-content {
+    border: 1px solid var(--border-card);
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.12);
+    overflow: hidden;
+}
+
+.simaset-modal .modal-header {
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.simaset-modal .modal-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.simaset-modal .modal-body {
+    padding: 20px 24px;
+}
+
+.simaset-modal .modal-footer {
+    padding: 14px 24px;
+    border-top: 1px solid var(--border-subtle);
+    background-color: #f6f9fd;
+}
+
+.simaset-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-body);
+    margin-bottom: 6px;
+}
+
+.simaset-input {
+    width: 100%;
+    height: 40px;
+    padding: 0 13px;
+    font-size: 13.5px;
+    color: var(--text-primary);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-input);
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.simaset-input:focus {
+    border-color: var(--cyan-primary);
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+}
+
+/* ================= EDIT PAGE CARD ================= */
+.edit-card-wrapper {
+    max-width: 540px;
+    margin: 16px auto 0;
+}
+
+.edit-card-body {
+    padding: 24px;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 991.98px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 767.98px) {
+    .simaset-navbar-wrap {
+        top: 10px;
+        margin-top: 10px;
+        padding: 0 12px;
+    }
+
+    .simaset-navbar {
+        flex-wrap: wrap;
+        border-radius: 24px;
+        padding: 10px 12px;
+        gap: 10px;
+    }
+
+    .simaset-nav-links {
+        width: 100%;
+        justify-content: flex-start;
+        overflow-x: auto;
+        gap: 4px;
+    }
+
+    .simaset-nav-link,
+    .simaset-nav-cta {
+        height: 36px;
+        padding: 0 14px;
+        font-size: 13px;
+    }
+
+    .section-header {
+        padding: 18px;
+    }
+
+    .section-actions,
+    .search-form {
+        width: 100%;
+    }
+
+    .search-input {
+        flex: 1;
+        width: auto;
+    }
+
+    .section-actions .btn-simaset {
+        width: 100%;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .brand-logo {
+        height: 34px;
+    }
+}
